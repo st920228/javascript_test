@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f5">
+  <title>JavaScript 測試</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f5f7f5; color: #19312b; font-family: system-ui, sans-serif; line-height: 1.6; }
+    main { max-width: 620px; margin: 0 auto; padding: 12vh 24px 48px; }
+    h1 { margin: 0 0 10px; font-size: clamp(1.8rem, 6vw, 2.5rem); letter-spacing: -.03em; }
+    .intro { margin: 0 0 32px; color: #536b63; }
+    .card { background: white; border: 1px solid #dbe6df; border-radius: 16px; padding: 24px; box-shadow: 0 12px 32px #173c2c0b; }
+    .status { display: flex; align-items: center; gap: 9px; font-weight: 600; }
+    .status::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #b18a3d; }
+    .status.ready::before { background: #219564; }
+    button { margin-top: 24px; width: 100%; padding: 14px 20px; border: 0; border-radius: 9px; background: #176b4b; color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { background: #a5b8ae; cursor: not-allowed; }
+    button:focus-visible { outline: 3px solid #7ab89e; outline-offset: 3px; }
+    .result { margin-top: 24px; padding-top: 20px; border-top: 1px solid #e6ede8; }
+    .result p { margin: 5px 0; }
+    .label { color: #61766c; font-size: .9rem; }
+    #result-value { font-family: ui-monospace, monospace; font-size: 1.1rem; overflow-wrap: anywhere; }
+    #result-status { font-weight: 700; }
+    .pass { color: #176b4b; }
+    .fail { color: #a13333; }
+    noscript { display: block; margin-top: 16px; color: #a13333; }
+  </style>
+  <script src="./test.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>JavaScript 測試</h1>
+    <p class="intro">確認瀏覽器能載入並執行網頁的 JavaScript。</p>
+    <section class="card" aria-label="測試操作">
+      <div id="load-status" class="status" role="status">等待 JavaScript 載入</div>
+      <noscript>此瀏覽器已停用 JavaScript。</noscript>
+      <button id="run-test" type="button" disabled>執行 JavaScript 測試</button>
+      <div id="result" class="result" aria-live="polite" hidden>
+        <p class="label">實際結果</p>
+        <p id="result-value"></p>
+        <p id="result-status"></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
